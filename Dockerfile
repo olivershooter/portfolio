@@ -23,7 +23,7 @@ COPY src src
 RUN ./gradlew --no-daemon jsBrowserDistribution
 
 # Serve: the built site is plain static files
-FROM caddy:2.10-alpine
+FROM caddy:2.11-alpine
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /app/build/dist/js/productionExecutable /srv
 EXPOSE 80
